@@ -1,0 +1,156 @@
+/* Styles for /post/[id]/comments */
+:root{
+  --bg-start: #e0e7ff;      /* ฟ้าอ่อน */
+  --bg-end: #f3e8ff;        /* ม่วงอ่อน */
+  --card-bg: #ffffff;
+  --primary: #6366f1;       /* ฟ้า-ม่วง */
+  --primary-600: #4f46e5;
+  --muted: #64748b;         /* เทาอมฟ้า */
+  --text: #312e81;          /* ม่วงเข้ม */
+  --accent-from: #a5b4fc;   /* ฟ้าอ่อน */
+  --accent-to: #c4b5fd;     /* ม่วงอ่อน */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root{
+    --bg-start: #312e81;    /* ม่วงเข้ม */
+    --bg-end: #1e293b;      /* น้ำเงินเข้ม */
+    --card-bg: #232946;
+    --primary: #a5b4fc;     /* ฟ้าอ่อน */
+    --primary-600: #818cf8;
+    --muted: #cbd5e1;       /* เทาอ่อน */
+    --text: #f3e8ff;        /* ม่วงอ่อน */
+    --accent-from: #818cf8; /* ฟ้า */
+    --accent-to: #a78bfa;   /* ม่วง */
+  }
+}
+
+body { background: linear-gradient(135deg, var(--bg-start), var(--bg-end)); }
+
+.comments-page{
+  min-height: 100vh;
+  padding: 3.5rem 1.25rem;
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--text);
+}
+
+.comments-header{
+  max-width: 960px;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+}
+
+.comments-header h1{
+  font-size: 2.25rem;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.comments-sub{
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.comments-list{
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+/* Card */
+.comment-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+  padding: 1.25rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(12, 18, 33, 0.08);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: transform 240ms cubic-bezier(.2,.9,.2,1), box-shadow 240ms ease;
+  transform: translateY(0);
+  opacity: 0; /* animated in */
+}
+.comment-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(12,18,33,0.14);
+}
+
+.avatar{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  box-shadow: 0 6px 18px rgba(12,18,33,0.08);
+}
+
+.comment-body{
+  flex: 1;
+}
+
+.comment-name{
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--text);
+}
+
+.comment-email{
+  font-size: 0.85rem;
+  color: var(--primary-600);
+  margin: 0 0 8px 0;
+}
+
+.comment-text{
+  margin: 0;
+  color: #334155; /* slate-700 */
+  line-height: 1.6;
+}
+
+.back-link{
+  display: inline-block;
+  margin: 2rem auto 0 auto;
+  background: var(--primary);
+  color: white;
+  padding: 0.7rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 200ms ease, transform 200ms ease;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+.back-link:hover{ background: var(--primary-600); transform: translateY(-3px); }
+
+/* Fade-in animation */
+@keyframes cc-fade-in {
+  0% { opacity: 0; transform: translateY(18px) scale(.995); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.003); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.comment-card.animated{
+  animation-name: cc-fade-in;
+  animation-duration: 640ms;
+  animation-timing-function: cubic-bezier(.2,.9,.2,1);
+  animation-fill-mode: forwards;
+}
+
+/* Responsive */
+@media (min-width: 768px){
+  .comments-list{ grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+}
+
+@media (max-width: 420px){
+  .avatar{ width:48px; height:48px; font-size:16px }
+}
